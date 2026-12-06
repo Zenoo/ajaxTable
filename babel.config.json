@@ -1,18 +1,6 @@
 {
-  "presets": [
-    [
-      "@babel/preset-env",
-      {
-        "useBuiltIns": "entry",
-        "corejs": 2
-      }
-    ],
-    [
-      "minify",
-      {
-        "mangle": false
-      }
-    ]
-  ],
+  "sourceType": "script",
+  "targets": ">= 0%",
+  "presets": ["@babel/preset-env"],
   "comments": false
 }

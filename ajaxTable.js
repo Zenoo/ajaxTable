@@ -124,7 +124,7 @@ const _ajaxTable = [];
         if (targetedPage < pageCount) $('.pagination-next', utilities).removeClass('disabled');
         else $('.pagination-next', utilities).addClass('disabled');
 
-        for (li of paginationDisplay(_ajaxTable[i].page, pageCount)) {
+        for (const li of paginationDisplay(_ajaxTable[i].page, pageCount)) {
           $('.pagination-next', utilities).before('<li class="' + (li == '...' ? 'pagination-etc' : 'pagination-page') + (li == targetedPage ? ' active' : '') + '" data-page="' + li + '">' + li + '</li>');
         }
 
@@ -173,7 +173,7 @@ const _ajaxTable = [];
             })
               .done(json => {
                 $('tbody', table).empty();
-                for (tr of json.data) $('tbody', table).append(tr);
+                for (const tr of json.data) $('tbody', table).append(tr);
                 //Empty test
                 if (!json.data.length) $('tbody', table).append('<tr><td class="empty" colspan="' + _ajaxTable[i].columns + '">' + (lang.toLowerCase().includes('fr') ? "Aucune donnée disponible dans le tableau" : "No data available") + '</td></tr>');
 
@@ -341,7 +341,7 @@ const _ajaxTable = [];
             })
               .done(json => {
                 $('tbody', this).empty();
-                for (tr of json.data) $('tbody', this).append(tr);
+                for (const tr of json.data) $('tbody', this).append(tr);
                 //Empty test
                 if (!json.data.length) $('tbody', this).append('<tr><td class="empty" colspan="' + bundle.columns + '">' + (lang.toLowerCase().includes('fr') ? "Aucune donnée disponible dans le tableau" : "No data available") + '</td></tr>');
 
@@ -498,7 +498,7 @@ const _ajaxTable = [];
                 })
                   .done(json => {
                     $('tbody', that).empty();
-                    for (tr of json.data) $('tbody', that).append(tr);
+                    for (const tr of json.data) $('tbody', that).append(tr);
                     //Empty test
                     if (!json.data.length) $('tbody', that).append('<tr><td class="empty" colspan="' + _ajaxTable[i].columns + '">' + (lang.toLowerCase().includes('fr') ? "Aucune donnée disponible dans le tableau" : "No data available") + '</td></tr>');
 
@@ -575,7 +575,7 @@ const _ajaxTable = [];
                   })
                     .done(json => {
                       $('tbody', that).empty();
-                      for (tr of json.data) $('tbody', that).append(tr);
+                      for (const tr of json.data) $('tbody', that).append(tr);
                       //Empty test
                       if (!json.data.length) $('tbody', that).append('<tr><td class="empty" colspan="' + _ajaxTable[i].columns + '">' + (lang.toLowerCase().includes('fr') ? "Aucune donnée disponible dans le tableau" : "No data available") + '</td></tr>');
 
@@ -672,7 +672,7 @@ const _ajaxTable = [];
                 })
                   .done(json => {
                     $('tbody', that).empty();
-                    for (tr of json.data) $('tbody', that).append(tr);
+                    for (const tr of json.data) $('tbody', that).append(tr);
                     //Empty test
                     if (!json.data.length) $('tbody', that).append('<tr><td class="empty" colspan="' + _ajaxTable[i].columns + '">' + (lang.toLowerCase().includes('fr') ? "Aucune donnée disponible dans le tableau" : "No data available") + '</td></tr>');
 

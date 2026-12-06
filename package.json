@@ -1,5 +1,6 @@
 {
   "name": "ajax-table",
+  "packageManager": "pnpm@10.34.9",
   "title": "Ajax Table",
   "description": "Handles a table loading with AJAX",
   "keywords": [
@@ -10,7 +11,10 @@
     "ecosystem:jquery"
   ],
   "scripts": {
-    "release": "babel ajaxTable.js -o ajaxTable.min.js && git add ajaxTable.min.js && git diff-index --quiet HEAD || git commit -m \"Build\""
+    "build": "babel ajaxTable.js --out-file ajaxTable.min.js && terser ajaxTable.min.js --compress --output ajaxTable.min.js",
+    "test": "node playground/server.cjs",
+    "prepublishOnly": "pnpm run build",
+    "deploy": "npm publish"
   },
   "version": "1.12.6",
   "author": {
@@ -30,19 +34,30 @@
     }
   ],
   "bugs": "https://github.com/Zenoo/ajaxTable/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zenoo/ajaxTable.git"
+  },
   "homepage": "https://github.com/Zenoo/ajaxTable",
   "docs": "https://github.com/Zenoo/ajaxTable#readme",
   "download": "https://github.com/Zenoo/ajaxTable/archive/master.zip",
+  "files": [
+    "ajaxTable.js",
+    "ajaxTable.min.js",
+    "ajaxTable.min.css",
+    "ajaxTable.less",
+    "CHANGELOG.md"
+  ],
   "dependencies": {
     "csvexporter": "^1.4.2",
-    "jquery": "^3.3.1",
+    "jquery": "^3.8.0",
     "jquery-excel-exporter": "^1.2.1",
     "slick-loader": "^1.1.38"
   },
   "devDependencies": {
-    "@babel/cli": "^7.26.4",
-    "@babel/core": "^7.26.0",
-    "@babel/preset-env": "^7.26.0",
-    "babel-preset-minify": "^0.5.2"
+    "@babel/cli": "^8.1.5",
+    "@babel/core": "^8.1.5",
+    "@babel/preset-env": "^8.1.5",
+    "terser": "^5.51.4"
   }
 }

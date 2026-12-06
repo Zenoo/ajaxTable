@@ -3,18 +3,50 @@ on:
     branches:
       - master
 
+concurrency:
+  group: release-please-master
+
 permissions:
   contents: write
+  issues: write
   pull-requests: write
+  id-token: write # npm trusted publishing (OIDC)
+  packages: write # GitHub Packages
 
 name: release-please
 jobs:
   release-please:
     runs-on: ubuntu-latest
     steps:
-      - uses: google-github-actions/release-please-action@v3
+      - uses: googleapis/release-please-action@v5
         id: release
+      - uses: actions/checkout@v4
+        if: ${{ steps.release.outputs.release_created }}
         with:
-          token: ${{ secrets.PAT_TOKEN }}
-          release-type: node
-          package-name: 'ajax-table'
+          ref: ${{ steps.release.outputs.tag_name }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        if: ${{ steps.release.outputs.release_created }}
+        with:
+          node-version: 24
+          registry-url: 'https://registry.npmjs.org/'
+          package-manager-cache: false
+      - uses: pnpm/action-setup@v6
+        if: ${{ steps.release.outputs.release_created }}
+      - run: pnpm install --frozen-lockfile
+        if: ${{ steps.release.outputs.release_created }}
+      - run: pnpm run deploy
+        if: ${{ steps.release.outputs.release_created }}
+      - uses: actions/setup-node@v6
+        if: ${{ steps.release.outputs.release_created }}
+        with:
+          node-version: 24
+          registry-url: 'https://npm.pkg.github.com/'
+          scope: '@zenoo'
+          package-manager-cache: false
+      - run: |
+          node gpr-hack.js
+          npm publish --ignore-scripts
+        if: ${{ steps.release.outputs.release_created }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

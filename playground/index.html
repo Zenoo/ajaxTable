@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ajaxTable playground</title>
+  <link rel="stylesheet" href="/vendor/slick-loader.css">
+  <link rel="stylesheet" href="/ajaxTable.min.css">
+  <style>
+    body {
+      margin: 0;
+      background: #f5f7fa;
+      color: #17212b;
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+
+    main {
+      width: min(60rem, calc(100% - 2rem));
+      margin: 2rem auto 3rem;
+    }
+
+    h1, h2, p { margin: 0; }
+    header p { margin-top: .5rem; }
+
+    section {
+      margin-top: 1.5rem;
+      padding: clamp(.9rem, 3vw, 1.5rem);
+      border: 1px solid #dfe5ec;
+      border-radius: .6rem;
+      background: #fff;
+    }
+
+    section p { margin: .25rem 0 1rem; }
+    tbody td:last-child { text-align: right; }
+    .table-container { overflow-x: auto; }
+  </style>
+  <script defer src="/vendor/jquery.js"></script>
+  <script defer src="/vendor/slick-loader.js"></script>
+  <script defer src="/vendor/csv-export.js"></script>
+  <script defer src="/vendor/excel-export.js"></script>
+  <script defer src="/ajaxTable.js"></script>
+  <script defer src="/playground.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>ajaxTable playground</h1>
+      <p>Click a column heading to sort. Type in a filter and press Enter to search.</p>
+    </header>
+    <section>
+      <h2 id="local-title">Preloaded inventory</h2>
+      <p>Rows are already in the table when the plugin starts.</p>
+      <div class="table-container">
+        <table id="local-table" aria-labelledby="local-title">
+          <thead><tr><th scope="col">Product</th><th scope="col">Category</th><th scope="col">Stock</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+    <section>
+      <h2 id="ajax-title">AJAX inventory</h2>
+      <p id="ajax-status" role="status">Loading from the local inventory endpoint…</p>
+      <div class="table-container">
+        <table id="ajax-table" aria-labelledby="ajax-title">
+          <thead><tr><th scope="col">Product</th><th scope="col">Category</th><th scope="col">Stock</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

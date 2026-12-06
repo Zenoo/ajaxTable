@@ -13,7 +13,7 @@ Simply import JQuery, those 3 packages & ajaxTable into your HTML.
 ```
 <link rel="stylesheet" href="https://unpkg.com/slick-loader/slick-loader.min.css">
 <link rel="stylesheet" href="https://unpkg.com/ajax-table/ajaxTable.min.css">
-<script src="https://code.jquery.com/jquery-3.2.1.min.js" integrity="sha256-hwg4gsxgFZhOsEEamdOYGBf13FyQuiTwlAQgxVSNgt4=" crossorigin="anonymous"></script>
+<script src="https://code.jquery.com/jquery-3.8.0.min.js" integrity="sha256-Qsm+tn0R947bY3ltDZv7B00PwaILR61y/Lf7Dz3Gpv4=" crossorigin="anonymous"></script>
 <script type="text/javascript" src="https://unpkg.com/slick-loader/slick-loader.min.js"></script>
 <script type="text/javascript" src="https://unpkg.com/csvexporter/csvExport.min.js"></script>
 <script type="text/javascript" src="https://unpkg.com/jquery-excel-exporter/excel-export.min.js"></script>
@@ -110,6 +110,23 @@ if(isset($_POST['total']) || isset($_POST['page'])){
     echo json_encode($return);
 }
 ``` 
+
+## Development
+
+Use Node.js 24 and the pnpm version pinned in `package.json`.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm test
+```
+
+Open [http://127.0.0.1:3000](http://127.0.0.1:3000) to try sorting, filtering, and
+pagination on a preloaded table and a table backed by a local AJAX endpoint.
+Both use dummy inventory data. Refresh the page to try changes to `ajaxTable.js`.
+Press Ctrl+C to stop the server.
+
+Run `pnpm run build` and commit the regenerated `ajaxTable.min.js` when you
+change the browser source.
 
 ## Authors
 
