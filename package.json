@@ -16,7 +16,7 @@
     "prepublishOnly": "pnpm run build",
     "deploy": "npm publish"
   },
-  "version": "1.12.6",
+  "version": "1.12.7",
   "author": {
     "name": "Zenoo",
     "url": "https://github.com/Zenoo"

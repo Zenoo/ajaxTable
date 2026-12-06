@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.12.7](https://github.com/Zenoo/ajaxTable/compare/v1.12.6...v1.12.7) (2026-12-06)
+
+
+### Bug Fixes
+
+* Migrate to pnpm + Reduce tarball size + fix vuln deps ([c5416b3](https://github.com/Zenoo/ajaxTable/commit/c5416b381960120b0933fd75091e7b9e1c13a77a))
+
+
+### Build System
+
+* **deps-dev:** bump @babel/plugin-transform-modules-systemjs from 7.25.9 to 7.29.4 ([#25](https://github.com/Zenoo/ajaxTable/issues/25)) ([75d7c11](https://github.com/Zenoo/ajaxTable/commit/75d7c1118e6bfaa3fc70795c7c577c089384fa36))
+* **deps-dev:** bump brace-expansion from 1.1.11 to 1.1.16 ([#26](https://github.com/Zenoo/ajaxTable/issues/26)) ([ce32409](https://github.com/Zenoo/ajaxTable/commit/ce3240901a6b6d407c6cde0329449c5a6301f5ab))
+* **deps-dev:** bump brace-expansion from 1.1.16 to 1.1.21 ([#29](https://github.com/Zenoo/ajaxTable/issues/29)) ([38221a8](https://github.com/Zenoo/ajaxTable/commit/38221a8f7c0ae252deeea4c42c1f6baaf0a39f16))
+* **deps-dev:** bump browserslist from 4.24.3 to 4.28.9 ([#28](https://github.com/Zenoo/ajaxTable/issues/28)) ([f63af25](https://github.com/Zenoo/ajaxTable/commit/f63af25356d9cd1a87947a44cd17f99a5c1f3a1d))
+* **deps-dev:** bump lodash from 4.17.21 to 4.17.23 ([#21](https://github.com/Zenoo/ajaxTable/issues/21)) ([441f517](https://github.com/Zenoo/ajaxTable/commit/441f51790b7b1a376db1615327330e68806bc1c3))
+* **deps-dev:** bump lodash from 4.17.23 to 4.18.1 ([#24](https://github.com/Zenoo/ajaxTable/issues/24)) ([7dfeebe](https://github.com/Zenoo/ajaxTable/commit/7dfeebe5e41b6ccfcb32025fbfd694bb26420af1))
+* **deps-dev:** bump minimatch from 3.1.2 to 3.1.5 ([#22](https://github.com/Zenoo/ajaxTable/issues/22)) ([2cedb90](https://github.com/Zenoo/ajaxTable/commit/2cedb900a6f8ad36b9e453b17ffb278e2a38df88))
+* **deps-dev:** bump picomatch from 2.3.1 to 2.3.2 ([#23](https://github.com/Zenoo/ajaxTable/issues/23)) ([48d7a10](https://github.com/Zenoo/ajaxTable/commit/48d7a1064eadd45ec0e016de90e1fb271d96f0d5))
+
 ## [1.12.6](https://github.com/Zenoo/ajaxTable/compare/v1.12.5...v1.12.6) (2025-01-07)
 
 
