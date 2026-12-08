@@ -12,8 +12,8 @@ importers:
         specifier: ^1.4.2
         version: 1.4.3
       jquery:
-        specifier: ^3.8.0
-        version: 3.8.0
+        specifier: ^4.1.0
+        version: 4.1.0
       jquery-excel-exporter:
         specifier: ^1.2.1
         version: 1.2.1
@@ -625,6 +625,9 @@ packages:
 
   jquery@3.8.0:
     resolution: {integrity: sha512-AOYt0viqPysMUTq45O8gF9DuOnBT3Il/8WtM/TT8z/2QeGsZ70ImwSJtNFxznn2R71v8yIgaEunOGo82OY/f0g==}
+
+  jquery@4.1.0:
+    resolution: {integrity: sha512-tnN2N83S+xD3yhmdBP4nnJ1XOO0Fl586rG23FA5h/JAe8XN3W9a1zGwDMltBptn+UpcqEKicnO61+jQ0EiF2fw==}
 
   js-tokens@10.0.2:
     resolution: {integrity: sha512-DXL98F5NsFBwDz7kcb4UUlrg9ePDgBCPjK4inUYi5gahxsTrKNW8Oh6F3WAuh7hntbP41EL/DkUYccRsDfLQLQ==}
@@ -1367,7 +1370,7 @@ snapshots:
 
   csvexporter@1.4.3:
     dependencies:
-      jquery: 3.8.0
+      jquery: 4.1.0
 
   electron-to-chromium@1.5.501: {}
 
@@ -1394,6 +1397,8 @@ snapshots:
       jquery: 3.8.0
 
   jquery@3.8.0: {}
+
+  jquery@4.1.0: {}
 
   js-tokens@10.0.2: {}
 
